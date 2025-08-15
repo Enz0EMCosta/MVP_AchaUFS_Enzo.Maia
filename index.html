@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACHA UFS</title>
+    <style>
+        /* Importação das fontes do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Teko:wght@700&display=swap');
+
+        /* Estilos gerais do corpo da página */
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'MuseoModerno', sans-serif;
+            padding: 2rem 0;
+        }
+
+        /* Estrutura principal que simula o iPhone */
+        .iphone-frame {
+            width: 375px;
+            height: 812px;
+            background-color: #fff;
+            border: 16px solid #111;
+            border-radius: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Notch (entalhe) na parte superior do iPhone */
+        .notch {
+            width: 210px;
+            height: 30px;
+            background-color: #111;
+            border-radius: 0 0 20px 20px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+        
+        /* Indicador de início na parte inferior */
+        .home-indicator {
+            width: 134px;
+            height: 5px;
+            background-color: #333;
+            border-radius: 100px;
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Estilo base para as telas do aplicativo */
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: transform 0.4s ease-in-out;
+            background-color: #fff;
+        }
+
+        /* Esconde a página que não está ativa */
+        .page.hidden {
+            transform: translateX(100%);
+        }
+        
+        #login-page {
+            transform: translateX(0);
+        }
+
+        /* --- ESTILOS DA TELA DE LOGIN --- */
+        #login-page .screen-content {
+            padding: 60px 20px 20px;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+        
+        .logo-container {
+            margin-top: 80px;
+            position: relative;
+        }
+        
+        .logo-text {
+            font-family: 'Teko', sans-serif;
+            font-size: 80px;
+            font-weight: 700;
+            color: #6a0dad;
+            letter-spacing: 2px;
+            border: 4px solid #6a0dad;
+            padding: 10px 20px;
+            display: inline-block;
+            line-height: 0.9;
+        }
+
+        .magnifying-glass {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            top: -15px;
+            right: 15px;
+        }
+        .highlight {
+  font-style: italic;   /* itálico */
+  text-decoration: underline; /* sublinhado */
+}
+        
+        .quote {
+            margin-top: 30px;
+            font-size: 16px;
+            color: #333;
+            padding: 0 20px;
+            line-height: 1.5;
+        }
+
+        .author {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .author-title {
+            font-size: 12px;
+            color: #555;
+            margin-top: -10px;
+        }
+
+        .login-button {
+            margin-bottom: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #6a0dad;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 10px;
+        }
+
+        .background-arc {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 2px solid #e0c6f5;
+            z-index: 0;
+        }
+
+        .top-arc { top: -150px; left: -150px; }
+        .bottom-arc { bottom: -150px; right: -150px; }
+
+        /* --- ESTILOS DA TELA DE ACHADOS E PERDIDOS --- */
+        #feed-page {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px 10px;
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            z-index: 5;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .back-arrow {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-40%);
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #6a0dad;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-45%);
+        }
+
+        .user-icon svg { width: 24px; height: 24px; fill: white; }
+
+        .logo-header {
+            font-family: 'Teko', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #6a0dad;
+        }
+        
+        .main-content {
+            padding: 15px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .main-content::-webkit-scrollbar { display: none; } /* Esconde a barra de rolagem */
+
+        .publication-button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            padding: 10px 15px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .home-icon svg { width: 24px; height: 24px; fill: #6a0dad; }
+
+        .filter-title { font-weight: bold; margin-bottom: 20px; color: #333; }
+
+        .post-card {
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .post-card img { width: 100%; display: block; }
+        
+        .check-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(106, 13, 173, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+         .check-icon-green { background-color: rgba(34, 197, 94, 0.9); }
+        .check-icon svg { width: 18px; height: 18px; fill: white; }
+
+        .post-info {
+            background-color: #fff;
+            padding: 15px;
+        }
+        
+        .post-title {
+            font-weight: bold;
+            font-size: 16px;
+            background-color: #f3e9fc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .post-description {
+            font-size: 14px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        
+        .location-icon {
+            width: 16px;
+            height: 16px;
+            fill: #6a0dad;
+            margin-left: auto; /* Empurra o ícone para a direita */
+            flex-shrink: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="iphone-frame">
+        <div class="notch"></div>
+
+        <!-- TELA DE LOGIN -->
+        <div id="login-page" class="page">
+            <div class="background-arc top-arc"></div>
+            <div class="screen-content">
+                <div class="logo-container">
+                    <div class="logo-text">ACHA<br>UFS</div>
+                    <svg class="magnifying-glass" viewBox="0 0 512 512" fill="#6a0dad" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/>
+                    </svg>
+                </div>
+                
+                <p class="quote">
+                    "A maior rede de achados e perdidos de todas as Universidades Federais, feito de estudantes para estudantes"
+                </p>
+                
+                <div>
+                    <p class="author">Camilo Santana, 2025</p>
+                    <p class="author-title">MINISTRO DA EDUCAÇÃO</p>
+                </div>
+                
+               <button id="loginBtn" class="login-button">
+  Faça <span class="highlight">Login</span> e fique por dentro!
+</button>
+            </div>
+            <div class="background-arc bottom-arc"></div>
+        </div>
+
+        <!-- TELA DE ACHADOS E PERDIDOS -->
+        <div id="feed-page" class="page hidden">
+            <header class="header">
+                <button id="backBtn" class="back-arrow">
+                     <svg xmlns="http://www.w3.org/2000/svg" fill="#333" viewBox="0 0 24 24"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"></path></svg>
+                </button>
+                <div class="logo-header">ACHA UFS</div>
+                <div class="user-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13Z"></path></svg>
+                </div>
+            </header>
+            
+            <main class="main-content">
+                <div class="publication-button">
+                    <span>FAÇA UMA PUBLICAÇÃO</span>
+                    <div class="home-icon">
+                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z"></path></svg>
+                    </div>
+                </div>
+
+                <div class="filter-title">FILTRAR POSTAGENS</div>
+
+                <div class="post-card">
+                    <img src="https://lzd-img-global.slatic.net/g/p/a2e364632d8b2f18673e601486cf5912.jpg_720x720q80.jpg" alt="iPhone 14 Pro Max rosa">
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z"></path></svg>
+                    </div>
+                    <div class="post-info">
+                        <div class="post-title">Perdi meu celular, um Iphone 14 Pro Max</div>
+                        <div class="post-description">
+                            <span>Última vez visto no Central Park</span>
+                            <svg class="location-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="post-card">
+                    <img src="https://down-br.img.susercontent.com/file/5190827975749f72fb5064a527ada439" alt="iPhone 14 Pro Max rosa">
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z"></path></svg>
+                    </div>
+                    <div class="post-info">
+                        <div class="post-title">SOCORRO! Perdi minhas chaves, estavam em um chaveiro de lâmpada roxo</div>
+                        <div class="post-description">
+                            <span>Última vez visto na DID 7</span>
+                            <svg class="location-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7qvd7-lj2szb5zirn772">
+                    <div class="check-icon check-icon-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z"></path></svg>
+                    </div>
+                     <div class="post-info">
+                        <div class="post-title">Carregador tipo C encontrado no DCOMP</div>
+                        <div class="post-description">
+                            <span>Entregue no DID 6</span>
+                            <svg class="location-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <script>
+        // Seleciona os elementos necessários do DOM
+        const loginPage = document.getElementById('login-page');
+        const feedPage = document.getElementById('feed-page');
+        const loginBtn = document.getElementById('loginBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        // Adiciona evento de clique ao botão de login
+        loginBtn.addEventListener('click', () => {
+            // Esconde a página de login e mostra a de feed
+            loginPage.classList.add('hidden');
+            feedPage.classList.remove('hidden');
+            // Garante que a transição comece
+            setTimeout(() => {
+                loginPage.style.transform = 'translateX(-100%)';
+                feedPage.style.transform = 'translateX(0)';
+            }, 10);
+        });
+
+        // Adiciona evento de clique ao botão de voltar
+        backBtn.addEventListener('click', () => {
+            // Esconde a página de feed e mostra a de login
+            feedPage.style.transform = 'translateX(100%)';
+            loginPage.style.transform = 'translateX(0)';
+            // Remove as classes após a transição
+            setTimeout(() => {
+                feedPage.classList.add('hidden');
+                loginPage.classList.remove('hidden');
+            }, 400); // Tempo igual à duração da transição CSS
+        });
+    </script>
+</body>
+</html>
