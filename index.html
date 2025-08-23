@@ -652,6 +652,112 @@
             height: 24px;
             fill: #6a0dad;
         }
+
+        /* --- ESTILOS DA NOVA TELA DE PUBLICAÇÃO --- */
+        #create-post-page .header {
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        #create-post-page .header .back-arrow {
+            position: static;
+            transform: none;
+        }
+        
+        #create-post-page .screen-content {
+            padding-top: 20px;
+            justify-content: flex-start;
+            text-align: center;
+            gap: 20px;
+        }
+        
+        .category-selector {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #6a0dad;
+            color: white;
+            border-radius: 10px;
+            padding: 12px 15px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .category-selector .arrow {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 2px dashed #ccc;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .image-placeholder svg {
+            width: 50px;
+            height: 50px;
+            fill: #999;
+            margin-bottom: 10px;
+        }
+        
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            border: none;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .description-input {
+            width: 100%;
+            padding: 12px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            border: none;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #777;
+            resize: none;
+        }
+
+        .post-submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #6a0dad, #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: opacity 0.3s;
+        }
+        
+        .post-submit-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
     </style>
 </head>
 <body>
@@ -777,7 +883,7 @@
             </header>
             
             <main class="main-content">
-                <div class="publication-button">
+                <div class="publication-button" id="openCreatePostBtn">
                     <span>FAÇA UMA PUBLICAÇÃO</span>
                     <div class="home-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z"></path></svg>
@@ -845,6 +951,36 @@
                 </button>
             </div>
         </div>
+        
+        <div id="create-post-page" class="page hidden">
+            <header class="header">
+                <button id="backToFeedFromCreatePostBtn" class="back-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#333" viewBox="0 0 24 24"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"></path></svg>
+                </button>
+                <div style="flex-grow: 1; text-align: center;">
+                    <div class="logo-header">ACHA UFS</div>
+                </div>
+            </header>
+            <main class="screen-content">
+                <div class="category-selector">
+                    SELECIONE A CATEGORIA
+                    <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.0007 15.8284L10.5865 14.4142L5.41436 9.24205L6.82858 7.82784L12.0007 13.0001L17.1729 7.82784L18.5871 9.24205L13.4149 14.4142L12.0007 15.8284Z"></path></svg>
+                </div>
+
+                <div class="image-placeholder">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15C21 15.5523 20.5523 16 20 16H4C3.44772 16 3 15.5523 3 15V5C3 4.44772 3.44772 4 4 4H20C20.5523 4 21 4.44772 21 5V15ZM10 14L10.5192 13.3444L11.8344 14.9392L14.3813 11.8569L17.1009 15H5.00244L8.51922 10.6556L10 14ZM16 9C16.5523 9 17 8.55228 17 8C17 7.44772 16.5523 7 16 7C15.4477 7 15 7.44772 15 8C15 8.55228 15.4477 9 16 9Z"></path></svg>
+                    Adicione uma foto
+                </div>
+
+                <input type="text" class="text-input" placeholder="ADICIONE UM TÍTULO">
+                <textarea class="description-input" rows="4" placeholder="Pequena descrição sobre o objeto perdido"></textarea>
+
+                <button class="post-submit-btn" id="createPostBtn">
+                    FAZER POST
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"></path></svg>
+                </button>
+            </main>
+        </div>
     </div>
 
     <script>
@@ -854,6 +990,7 @@
         const createAccountPage = document.getElementById('create-account-page');
         const feedPage = document.getElementById('feed-page');
         const postDetailsPage = document.getElementById('post-details-page');
+        const createPostPage = document.getElementById('create-post-page');
         const commentsSection = document.getElementById('comments-section');
 
         // Mapeamento de botões e links
@@ -866,6 +1003,9 @@
         const createAccountSubmitBtn = document.querySelector('#create-account-page .create-account-btn');
         const postCards = document.querySelectorAll('.post-card');
         const backToFeedBtn = document.getElementById('backToFeedBtn');
+        const openCreatePostBtn = document.getElementById('openCreatePostBtn'); // Botão "Faça uma publicação"
+        const backToFeedFromCreatePostBtn = document.getElementById('backToFeedFromCreatePostBtn'); // Botão de voltar da tela de publicação
+        const createPostBtn = document.getElementById('createPostBtn'); // Botão "Fazer Post"
 
         // Mapeamento de conteúdo dinâmico
         const postDetailsImage = document.getElementById('post-details-image');
@@ -974,6 +1114,20 @@
 
         backToFeedBtn.addEventListener('click', () => {
             showPage(feedPage, postDetailsPage);
+        });
+
+        // Novos Eventos de navegação
+        openCreatePostBtn.addEventListener('click', () => {
+            showPage(createPostPage, feedPage);
+        });
+
+        backToFeedFromCreatePostBtn.addEventListener('click', () => {
+            showPage(feedPage, createPostPage);
+        });
+        
+        createPostBtn.addEventListener('click', () => {
+            alert('Publicação feita com sucesso!');
+            showPage(feedPage, createPostPage);
         });
         
     </script>
