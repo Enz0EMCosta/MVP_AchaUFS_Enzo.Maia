@@ -7,6 +7,7 @@
     <style>
         /* Importação das fontes do Google Fonts */
         @import url('https://fonts.googleapis.com/css2?family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Teko:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
         /* Estilos gerais do corpo da página */
         body {
@@ -16,8 +17,9 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            font-family: 'MuseoModerno', sans-serif;
+            font-family: 'Poppins', sans-serif;
             padding: 2rem 0;
+            user-select: none;
         }
 
         /* Estrutura principal que simula o iPhone */
@@ -68,6 +70,8 @@
             left: 0;
             transition: transform 0.4s ease-in-out;
             background-color: #fff;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Esconde a página que não está ativa */
@@ -79,15 +83,127 @@
             transform: translateX(0);
         }
 
-        /* --- ESTILOS DA TELA DE LOGIN --- */
-        #login-page .screen-content {
-            padding: 60px 20px 20px;
-            text-align: center;
-            height: 100%;
+        /* --- ESTILOS GERAIS DE CONTEÚDO --- */
+        .screen-content {
+            padding: 20px;
+            flex-grow: 1;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             box-sizing: border-box;
+            overflow-y: auto;
+        }
+        .screen-content::-webkit-scrollbar { display: none; }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px 10px;
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            z-index: 5;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .header.transparent {
+            background-color: transparent;
+            border-bottom: none;
+            position: absolute;
+            width: 100%;
+            padding: 20px;
+            top: 30px;
+        }
+        
+        .back-arrow {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-40%);
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            fill: #333;
+        }
+        
+        .back-arrow.white { fill: white; }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #6a0dad;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-45%);
+            cursor: pointer;
+        }
+
+        .user-icon svg { width: 24px; height: 24px; fill: white; }
+
+        .notifications-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-45%);
+            cursor: pointer;
+        }
+
+        .notifications-icon svg { width: 24px; height: 24px; fill: #6a0dad; }
+
+        .logo-header {
+            font-family: 'Teko', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: #6a0dad;
+        }
+        
+        .highlight {
+            font-style: italic;
+            text-decoration: underline;
+        }
+
+        .social-media-bar {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-media-bar a {
+            display: block;
+            background-color: #f3e9fc;
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-media-bar svg {
+            width: 24px;
+            height: 24px;
+            fill: #6a0dad;
+        }
+
+        /* --- ESTILOS DA TELA DE LOGIN (IMAGE 3) --- */
+        #login-page .screen-content {
+            padding: 60px 20px 20px;
+            text-align: center;
         }
         
         .logo-container {
@@ -114,10 +230,6 @@
             top: -15px;
             right: 15px;
         }
-        .highlight {
-  font-style: italic;   /* itálico */
-  text-decoration: underline; /* sublinhado */
-}
         
         .quote {
             margin-top: 30px;
@@ -150,6 +262,14 @@
             border: none;
             padding: 10px;
         }
+        
+        .create-account-link {
+            font-size: 14px;
+            color: #6a0dad;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
 
         .background-arc {
             position: absolute;
@@ -163,67 +283,169 @@
         .top-arc { top: -150px; left: -150px; }
         .bottom-arc { bottom: -150px; right: -150px; }
 
-        /* --- ESTILOS DA TELA DE ACHADOS E PERDIDOS --- */
-        #feed-page {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 50px 20px 10px;
-            position: sticky;
-            top: 0;
-            background-color: #fff;
-            z-index: 5;
-            border-bottom: 1px solid #f0f0f0;
+        /* --- ESTILOS DA TELA DE LOGIN SIGAA (Nova) --- */
+        #sigaa-login-page {
+            justify-content: flex-start;
         }
         
-        .back-arrow {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-40%);
+        #sigaa-login-page .header {
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #sigaa-login-page .header .back-arrow {
+            position: static;
+            transform: none;
+        }
+
+        #sigaa-login-page .screen-content {
+            padding-top: 50px;
+            justify-content: flex-start;
+            text-align: center;
+        }
+        
+        #sigaa-login-page .lupa-img {
             width: 32px;
-            height: 32px;
-            cursor: pointer;
-            border: none;
-            background: none;
+            margin-bottom: 20px;
         }
 
-        .user-icon {
-            width: 40px;
-            height: 40px;
-            background-color: #6a0dad;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: absolute;
-            right: 20px;
-            top: 50%;
-            transform: translateY(-45%);
-        }
-
-        .user-icon svg { width: 24px; height: 24px; fill: white; }
-
-        .logo-header {
-            font-family: 'Teko', sans-serif;
-            font-size: 36px;
-            font-weight: 700;
+        #sigaa-login-page h2 {
             color: #6a0dad;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        #sigaa-login-page p {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        #sigaa-login-page .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        #sigaa-login-page .input-group label {
+            font-size: 12px;
+            color: #6a0dad;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        #sigaa-login-page .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            color: #333;
+        }
+
+        #sigaa-login-page .login-submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #6a0dad, #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: opacity 0.3s;
         }
         
-        .main-content {
+        /* --- ESTILOS DA TELA DE CADASTRO (Nova) --- */
+        #create-account-page {
+            justify-content: flex-start;
+        }
+
+        #create-account-page .header {
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #create-account-page .header .back-arrow {
+            position: static;
+            transform: none;
+        }
+
+        #create-account-page .screen-content {
+            padding-top: 50px;
+            justify-content: flex-start;
+            text-align: center;
+        }
+        
+        #create-account-page .lupa-img {
+            width: 32px;
+            margin-bottom: 20px;
+        }
+
+        #create-account-page h2 {
+            color: #6a0dad;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        #create-account-page p {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        #create-account-page .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        #create-account-page .input-group label {
+            font-size: 12px;
+            color: #6a0dad;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        #create-account-page .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+            color: #333;
+        }
+
+        #create-account-page .create-account-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #6a0dad, #8e44ad);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: opacity 0.3s;
+        }
+        
+        /* --- ESTILOS DA TELA DE ACHADOS E PERDIDOS (IMAGE 1) --- */
+        #feed-page .header {
+            padding: 50px 20px 10px;
+        }
+        
+        #feed-page .main-content {
             padding: 15px;
             overflow-y: auto;
             flex-grow: 1;
         }
         
-        .main-content::-webkit-scrollbar { display: none; } /* Esconde a barra de rolagem */
-
         .publication-button {
             display: flex;
             justify-content: space-between;
@@ -234,11 +456,30 @@
             font-weight: bold;
             color: #333;
             margin-bottom: 20px;
+            cursor: pointer;
+        }
+        
+        .publication-button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         .home-icon svg { width: 24px; height: 24px; fill: #6a0dad; }
 
-        .filter-title { font-weight: bold; margin-bottom: 20px; color: #333; }
+        .filter-title { 
+            font-weight: bold; 
+            margin-bottom: 20px; 
+            color: #333; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .filter-title .arrow {
+            width: 20px;
+            height: 20px;
+            fill: #6a0dad;
+        }
 
         .post-card {
             margin-bottom: 20px;
@@ -246,6 +487,7 @@
             overflow: hidden;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             position: relative;
+            cursor: pointer;
         }
 
         .post-card img { width: 100%; display: block; }
@@ -263,7 +505,7 @@
             justify-content: center;
         }
         
-         .check-icon-green { background-color: rgba(34, 197, 94, 0.9); }
+        .check-icon-green { background-color: rgba(34, 197, 94, 0.9); }
         .check-icon svg { width: 18px; height: 18px; fill: white; }
 
         .post-info {
@@ -286,27 +528,141 @@
             color: #555;
             display: flex;
             align-items: center;
+            justify-content: space-between;
         }
         
         .location-icon {
             width: 16px;
             height: 16px;
             fill: #6a0dad;
-            margin-left: auto; /* Empurra o ícone para a direita */
+            margin-left: 10px;
             flex-shrink: 0;
         }
 
+        /* --- ESTILOS DA TELA DE DETALHES DO POST (IMAGE 4) --- */
+        #post-details-page {
+            justify-content: flex-start;
+        }
+        
+        .post-details-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .post-details-content {
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        .post-details-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .post-details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .post-details-header h2 {
+            font-size: 20px;
+            color: #6a0dad;
+            margin: 0;
+        }
+        
+        .post-details-header .check-icon {
+            position: static;
+        }
+
+        .post-details-text-box {
+            background-color: #f3e9fc;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .comment-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .comment-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .comment-profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .comment-bubble {
+            flex-grow: 1;
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .comment-bubble .author-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .comment-input-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-top: 1px solid #f0f0f0;
+            margin-top: auto;
+            background-color: #fff;
+        }
+
+        .comment-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: none;
+            background-color: #f0f0f0;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .share-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .share-icon-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: #6a0dad;
+        }
     </style>
 </head>
 <body>
 
     <div class="iphone-frame">
         <div class="notch"></div>
+        <div class="home-indicator"></div>
 
-        <!-- TELA DE LOGIN -->
-        <div id="login-page" class="page">
+        <div id="splash-page" class="page">
             <div class="background-arc top-arc"></div>
-            <div class="screen-content">
+            <div class="screen-content" style="z-index: 1;">
                 <div class="logo-container">
                     <div class="logo-text">ACHA<br>UFS</div>
                     <svg class="magnifying-glass" viewBox="0 0 512 512" fill="#6a0dad" xmlns="http://www.w3.org/2000/svg">
@@ -323,22 +679,100 @@
                     <p class="author-title">MINISTRO DA EDUCAÇÃO</p>
                 </div>
                 
-               <button id="loginBtn" class="login-button">
-  Faça <span class="highlight">Login</span> e fique por dentro!
-</button>
+                <div>
+                    <button id="loginBtn" class="login-button">
+                        Faça <span class="highlight">Login</span> e fique por dentro!
+                    </button>
+                    <br>
+                    Não tem uma conta? <a href="#" id="createAccountLink" class="create-account-link">Cadastre-se</a>
+                </div>
             </div>
             <div class="background-arc bottom-arc"></div>
+            <div class="social-media-bar">
+                <a href="https://www.instagram.com/enz0.emc/" target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07c3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.645.07 4.85s-.012 3.584-.07 4.85c-.148 3.228-1.669 4.747-4.919 4.919-1.266.058-1.645.07-4.85.07s-3.584-.012-4.85-.07c-3.251-.148-4.771-1.69-4.919-4.919-.058-1.265-.07-1.645-.07-4.85s.012-3.584.07-4.85c.149-3.229 1.669-4.748 4.919-4.919 1.266-.057 1.645-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.435.204-6.791 2.57-7 6.914-.058 1.28-.072 1.688-.072 4.947s.014 3.667.072 4.947c.204 4.344 2.57 6.709 7 6.914 1.28.058 1.688.072 4.947.072s3.667-.014 4.947-.072c4.435-.204 6.709-2.57 6.914-7 .058-1.28.072-1.688.072-4.947s-.014-3.667-.072-4.947c-.204-4.344-2.57-6.709-6.914-7-1.28-.058-1.688-.072-4.947-.072zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.442.646-1.442 1.442s.646 1.442 1.442 1.442 1.442-.646 1.442-1.442-.646-1.442-1.442-1.442z"/></svg>
+                </a>
+            </div>
+        </div>
+        
+        <div id="sigaa-login-page" class="page hidden">
+            <header class="header">
+                <button id="backToSplashBtn" class="back-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#333" viewBox="0 0 24 24"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"></path></svg>
+                </button>
+                <div style="flex-grow: 1; text-align: center;">
+                    <img class="logo-img" src="https://i.ibb.co/L51c5YF/logo.png" alt="Acha UFS Logo">
+                </div>
+            </header>
+            <main class="screen-content">
+                <div class="sigaa-login-form">
+                    <img class="lupa-img" src="https://image.pollinations.ai/prompt/modern%20purple%20magnifying%20glass%20icon" alt="Lupa">
+                    <h2>LOGIN</h2>
+                    <p>UTILIZE SEUS DADOS DO SIGAA</p>
+                    <div class="input-group">
+                        <label>EMAIL</label>
+                        <input type="email" placeholder="Fulaninho@academico.ufs.br">
+                    </div>
+                    <div class="input-group">
+                        <label>NÚMERO DE MATRÍCULA</label>
+                        <input type="text" placeholder="2023********">
+                    </div>
+                    <div class="input-group">
+                        <label>SENHA</label>
+                        <input type="password" placeholder="*************">
+                    </div>
+                    <button id="sigaaLoginBtn" class="login-submit-btn">ENTRAR</button>
+                </div>
+            </main>
         </div>
 
-        <!-- TELA DE ACHADOS E PERDIDOS -->
+        <div id="create-account-page" class="page hidden">
+            <header class="header">
+                <button id="backToSigaaLoginBtn" class="back-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#333" viewBox="0 0 24 24"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"></path></svg>
+                </button>
+                <div style="flex-grow: 1; text-align: center;">
+                    <img class="logo-img" src="https://i.ibb.co/L51c5YF/logo.png" alt="Acha UFS Logo">
+                </div>
+            </header>
+            <main class="screen-content">
+                <div class="sigaa-login-form">
+                    <img class="lupa-img" src="https://image.pollinations.ai/prompt/modern%20purple%20magnifying%20glass%20icon" alt="Lupa">
+                    <h2>CRIE SUA CONTA</h2>
+                    <p>UTILIZE SEUS DADOS DO SIGAA</p>
+                    <div class="input-group">
+                        <label>NOME</label>
+                        <input type="text" placeholder="DAVISON SANTOS">
+                    </div>
+                    <div class="input-group">
+                        <label>DATA DE NASCIMENTO</label>
+                        <input type="text" placeholder="01/01/1911">
+                    </div>
+                    <div class="input-group">
+                        <label>EMAIL ACADÊMICO</label>
+                        <input type="email" placeholder="davisantos@academico.ufs.br">
+                    </div>
+                    <div class="input-group">
+                        <label>NÚMERO DE MATRÍCULA</label>
+                        <input type="text" placeholder="2023********">
+                    </div>
+                    <div class="input-group">
+                        <label>SENHA</label>
+                        <input type="password" placeholder="*************">
+                    </div>
+                    <button class="create-account-btn">CRIAR CONTA</button>
+                </div>
+            </main>
+        </div>
+
         <div id="feed-page" class="page hidden">
             <header class="header">
-                <button id="backBtn" class="back-arrow">
-                     <svg xmlns="http://www.w3.org/2000/svg" fill="#333" viewBox="0 0 24 24"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"></path></svg>
+                <button id="backToSigaaLoginFromFeedBtn" class="back-arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#333" viewBox="0 0 24 24"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"></path></svg>
                 </button>
                 <div class="logo-header">ACHA UFS</div>
-                <div class="user-icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 22H4V20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20V22ZM12 13C8.68629 13 6 10.3137 6 7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7C18 10.3137 15.3137 13 12 13Z"></path></svg>
+                <div class="notifications-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20ZM13 10V4.062C16.9944 4.542 20 7.979 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 10.1983 4.67131 8.56763 5.79512 7.33206L7.20934 8.74627C6.44359 9.53034 5.99968 10.7029 6 12C6 15.3137 8.68629 18 12 18C15.3137 18 18 15.3137 18 12C18 9.92383 16.9388 8.08331 15.2952 7.00045L13 8V10Z"></path></svg>
                 </div>
             </header>
             
@@ -346,47 +780,35 @@
                 <div class="publication-button">
                     <span>FAÇA UMA PUBLICAÇÃO</span>
                     <div class="home-icon">
-                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20V14H14V20H19V12H22L12 3L2 12H5V20H10Z"></path></svg>
                     </div>
                 </div>
 
-                <div class="filter-title">FILTRAR POSTAGENS</div>
+                <div class="filter-title">
+                    FILTRAR POSTAGENS
+                    <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.0007 15.8284L10.5865 14.4142L5.41436 9.24205L6.82858 7.82784L12.0007 13.0001L17.1729 7.82784L18.5871 9.24205L13.4149 14.4142L12.0007 15.8284Z"></path></svg>
+                </div>
 
-                <div class="post-card">
-                    <img src="https://lzd-img-global.slatic.net/g/p/a2e364632d8b2f18673e601486cf5912.jpg_720x720q80.jpg" alt="iPhone 14 Pro Max rosa">
+                <div class="post-card" id="post1-card">
+                    <img src="https://image.pollinations.ai/prompt/modern%20black%20iPhone%20on%20neutral%20surface" alt="iPhone 16 Pro Max">
                     <div class="check-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z"></path></svg>
                     </div>
                     <div class="post-info">
-                        <div class="post-title">Perdi meu celular, um Iphone 14 Pro Max</div>
+                        <div class="post-title">Perdi meu celular, um iPhone 16 Pro Max</div>
                         <div class="post-description">
                             <span>Última vez visto no Central Park</span>
                             <svg class="location-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                         </div>
                     </div>
                 </div>
-
                 
-                <div class="post-card">
-                    <img src="https://down-br.img.susercontent.com/file/5190827975749f72fb5064a527ada439" alt="iPhone 14 Pro Max rosa">
-                    <div class="check-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z"></path></svg>
-                    </div>
-                    <div class="post-info">
-                        <div class="post-title">SOCORRO! Perdi minhas chaves, estavam em um chaveiro de lâmpada roxo</div>
-                        <div class="post-description">
-                            <span>Última vez visto na DID 7</span>
-                            <svg class="location-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="post-card">
-                    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7qvd7-lj2szb5zirn772">
+                <div class="post-card" id="post2-card">
+                    <img src="https://image.pollinations.ai/prompt/white%20phone%20charger%20with%20USB%20cable" alt="Carregador tipo C">
                     <div class="check-icon check-icon-green">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z"></path></svg>
                     </div>
-                     <div class="post-info">
+                    <div class="post-info">
                         <div class="post-title">Carregador tipo C encontrado no DCOMP</div>
                         <div class="post-description">
                             <span>Entregue no DID 6</span>
@@ -397,39 +819,163 @@
             </main>
         </div>
 
-        <div class="home-indicator"></div>
+        <div id="post-details-page" class="page hidden">
+            <header class="header transparent">
+                <button id="backToFeedBtn" class="back-arrow white">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#FFF" viewBox="0 0 24 24"><path d="M7.82843 10.9999H20V12.9999H7.82843L13.1924 18.3638L11.7782 19.778L4 11.9999L11.7782 4.22168L13.1924 5.63589L7.82843 10.9999Z"></path></svg>
+                </button>
+            </header>
+            <img id="post-details-image" class="post-details-image" src="" alt="Post Image">
+            <div class="post-details-content">
+                <div class="post-details-header">
+                    <h2 id="post-details-title"></h2>
+                    <div id="post-details-check-icon" class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.0007 15.1709L19.1931 5.97852L20.6073 7.39273L10.0007 17.9993L3.63672 11.6354L5.05093 10.2212L10.0007 15.1709Z"></path></svg>
+                    </div>
+                </div>
+                <div id="post-details-text-box" class="post-details-text-box"></div>
+
+                <div id="comments-section" class="comment-section"></div>
+            </div>
+            <div class="comment-input-area">
+                <img class="comment-profile-pic" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de perfil do usuário">
+                <input class="comment-input" type="text" placeholder="Escreva um comentário |">
+                <button class="share-icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2.00067 12.0004L1.99846 12.0005C1.99912 11.8344 2.0005 11.6683 2.00259 11.5022L2.00318 11.0004H10.0007L10.0007 4.54247L11.4149 5.95668L18.7078 13.2496L17.2936 14.6638L10.0007 7.37086L10.0007 15.0004H2.00067L2.00067 15.0004C2.00031 15.0004 2.00007 15.0004 1.99981 15.0004C1.99981 15.1665 1.99945 15.3326 1.99848 15.4987L2.00067 15.4988L2.00067 18.0004L15.0007 18.0004L15.0007 20.0004L22.0007 12.0004L15.0007 4.0004L15.0007 6.0004L4.00067 6.0004L4.00067 10.0004H2.00067V12.0004Z"></path></svg>
+                </button>
+            </div>
+        </div>
     </div>
 
     <script>
-        // Seleciona os elementos necessários do DOM
-        const loginPage = document.getElementById('login-page');
+        // Mapeamento de elementos e páginas
+        const splashPage = document.getElementById('splash-page');
+        const sigaaLoginPage = document.getElementById('sigaa-login-page');
+        const createAccountPage = document.getElementById('create-account-page');
         const feedPage = document.getElementById('feed-page');
+        const postDetailsPage = document.getElementById('post-details-page');
+        const commentsSection = document.getElementById('comments-section');
+
+        // Mapeamento de botões e links
         const loginBtn = document.getElementById('loginBtn');
-        const backBtn = document.getElementById('backBtn');
+        const createAccountLink = document.getElementById('createAccountLink');
+        const sigaaLoginBtn = document.getElementById('sigaaLoginBtn');
+        const backToSplashBtn = document.getElementById('backToSplashBtn');
+        const backToSigaaLoginBtn = document.getElementById('backToSigaaLoginBtn');
+        const backToSigaaLoginFromFeedBtn = document.getElementById('backToSigaaLoginFromFeedBtn');
+        const createAccountSubmitBtn = document.querySelector('#create-account-page .create-account-btn');
+        const postCards = document.querySelectorAll('.post-card');
+        const backToFeedBtn = document.getElementById('backToFeedBtn');
 
-        // Adiciona evento de clique ao botão de login
+        // Mapeamento de conteúdo dinâmico
+        const postDetailsImage = document.getElementById('post-details-image');
+        const postDetailsTitle = document.getElementById('post-details-title');
+        const postDetailsTextBox = document.getElementById('post-details-text-box');
+        const postDetailsCheckIcon = document.getElementById('post-details-check-icon');
+
+        const postData = {
+            'post1-card': {
+                image: 'https://image.pollinations.ai/prompt/modern%20black%20iPhone%20on%20neutral%20surface',
+                title: 'PERDI MEU CELULAR, UM IPHONE 16 PRO MAX',
+                description: '"Gente, socorro! Na hora da troca de professores eu fui para o central park, e quando saí para o Moura, deixei meu celular no palco, quando voltei não estava mais lá! É um Iphone 16 pro Max, se alguém tiver notícias agradeço muito"',
+                isFound: false,
+                comment: {
+                    profilePic: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8MHx8fDA%3D&w=1000&q=80',
+                    author: 'Fiscal do Achados e Perdidos',
+                    text: 'Sou Fiscal do Achados e Perdidos, um celular com essas características foi encontrado e deixado no CCET, compareça para averiguar-mos se é seu!'
+                }
+            },
+            'post2-card': {
+                image: 'https://image.pollinations.ai/prompt/white%20phone%20charger%20with%20USB%20cable',
+                title: 'Carregador tipo C encontrado no DCOMP',
+                description: '"Achei um carregador tipo C no laboratório de eletrônica do DCOMP. Ele está com o professor da sala, para que o dono possa resgatar. Por favor, entre em contato para mais informações."',
+                isFound: true,
+                comment: null
+            }
+        };
+
+        function showPage(pageToShow, pageToHide) {
+            pageToHide.style.transform = 'translateX(-100%)';
+            pageToShow.style.transform = 'translateX(0)';
+            pageToShow.classList.remove('hidden');
+            
+            setTimeout(() => {
+                pageToHide.classList.add('hidden');
+            }, 400); // Tempo de transição
+        }
+
+        function showPostDetails(postId) {
+            const data = postData[postId];
+            if (data) {
+                postDetailsImage.src = data.image;
+                postDetailsTitle.textContent = data.title;
+                postDetailsTextBox.textContent = data.description;
+                
+                if (data.isFound) {
+                    postDetailsCheckIcon.classList.add('check-icon-green');
+                } else {
+                    postDetailsCheckIcon.classList.remove('check-icon-green');
+                }
+
+                commentsSection.innerHTML = '';
+                if (data.comment) {
+                    const commentHTML = `
+                        <div class="comment-row">
+                            <img class="comment-profile-pic" src="${data.comment.profilePic}" alt="Foto de perfil do usuário">
+                            <div class="comment-bubble">
+                                <div class="author-name">${data.comment.author}</div>
+                                ${data.comment.text}
+                            </div>
+                        </div>
+                    `;
+                    commentsSection.innerHTML = commentHTML;
+                }
+                
+                showPage(postDetailsPage, feedPage);
+            }
+        }
+        
+        // Eventos de navegação
         loginBtn.addEventListener('click', () => {
-            // Esconde a página de login e mostra a de feed
-            loginPage.classList.add('hidden');
-            feedPage.classList.remove('hidden');
-            // Garante que a transição comece
-            setTimeout(() => {
-                loginPage.style.transform = 'translateX(-100%)';
-                feedPage.style.transform = 'translateX(0)';
-            }, 10);
+            showPage(sigaaLoginPage, splashPage);
         });
 
-        // Adiciona evento de clique ao botão de voltar
-        backBtn.addEventListener('click', () => {
-            // Esconde a página de feed e mostra a de login
-            feedPage.style.transform = 'translateX(100%)';
-            loginPage.style.transform = 'translateX(0)';
-            // Remove as classes após a transição
-            setTimeout(() => {
-                feedPage.classList.add('hidden');
-                loginPage.classList.remove('hidden');
-            }, 400); // Tempo igual à duração da transição CSS
+        createAccountLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage(createAccountPage, splashPage);
         });
+
+        sigaaLoginBtn.addEventListener('click', () => {
+            showPage(feedPage, sigaaLoginPage);
+        });
+        
+        backToSplashBtn.addEventListener('click', () => {
+            showPage(splashPage, sigaaLoginPage);
+        });
+
+        backToSigaaLoginBtn.addEventListener('click', () => {
+            showPage(sigaaLoginPage, createAccountPage);
+        });
+
+        backToSigaaLoginFromFeedBtn.addEventListener('click', () => {
+            showPage(sigaaLoginPage, feedPage);
+        });
+
+        createAccountSubmitBtn.addEventListener('click', () => {
+            alert('Conta criada com sucesso! Redirecionando para a tela de login.');
+            showPage(sigaaLoginPage, createAccountPage);
+        });
+
+        postCards.forEach(card => {
+            card.addEventListener('click', () => {
+                showPostDetails(card.id);
+            });
+        });
+
+        backToFeedBtn.addEventListener('click', () => {
+            showPage(feedPage, postDetailsPage);
+        });
+        
     </script>
 </body>
 </html>
