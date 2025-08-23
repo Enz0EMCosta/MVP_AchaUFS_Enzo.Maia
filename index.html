@@ -669,6 +669,7 @@
             justify-content: flex-start;
             text-align: center;
             gap: 20px;
+            position: relative;
         }
         
         .category-selector {
@@ -687,8 +688,76 @@
             width: 24px;
             height: 24px;
             fill: white;
+            transition: transform 0.3s ease;
         }
 
+        .category-selector.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .category-list {
+            position: absolute;
+            top: 100px;
+            left: 20px;
+            right: 20px;
+            background-color: #8e44ad;
+            border-radius: 10px;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transform-origin: top;
+            transform: scaleY(0);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .category-list.show {
+            transform: scaleY(1);
+            opacity: 1;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            cursor: pointer;
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .switch {
+            width: 40px;
+            height: 20px;
+            background-color: #ccc;
+            border-radius: 10px;
+            position: relative;
+            transition: background-color 0.3s;
+        }
+        
+        .switch.active {
+            background-color: #22c55e;
+        }
+
+        .switch::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .switch.active::before {
+            transform: translateX(20px);
+        }
+        
         .image-placeholder {
             width: 100%;
             height: 200px;
@@ -962,9 +1031,21 @@
                 </div>
             </header>
             <main class="screen-content">
-                <div class="category-selector">
+                <div class="category-selector" id="categorySelector">
                     SELECIONE A CATEGORIA
                     <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.0007 15.8284L10.5865 14.4142L5.41436 9.24205L6.82858 7.82784L12.0007 13.0001L17.1729 7.82784L18.5871 9.24205L13.4149 14.4142L12.0007 15.8284Z"></path></svg>
+                </div>
+                
+                <div class="category-list" id="categoryList">
+                    <div class="category-item">OBJETO PERDIDO <div class="switch active"></div></div>
+                    <div class="category-item">OBJETO ACHADO <div class="switch"></div></div>
+                    <div class="category-item">INVENTÁRIO <div class="switch"></div></div>
+                    <div class="category-item">CARREGADOR <div class="switch"></div></div>
+                    <div class="category-item">CHAVEIROS <div class="switch"></div></div>
+                    <div class="category-item">GARRAFA <div class="switch"></div></div>
+                    <div class="category-item">MOCHILAS <div class="switch"></div></div>
+                    <div class="category-item">RELÓGIOS <div class="switch"></div></div>
+                    <div class="category-item">SMARTPHONES <div class="switch"></div></div>
                 </div>
 
                 <div class="image-placeholder">
@@ -1006,6 +1087,11 @@
         const openCreatePostBtn = document.getElementById('openCreatePostBtn'); // Botão "Faça uma publicação"
         const backToFeedFromCreatePostBtn = document.getElementById('backToFeedFromCreatePostBtn'); // Botão de voltar da tela de publicação
         const createPostBtn = document.getElementById('createPostBtn'); // Botão "Fazer Post"
+
+        // Novo mapeamento
+        const categorySelector = document.getElementById('categorySelector');
+        const categoryList = document.getElementById('categoryList');
+        const categoryItems = document.querySelectorAll('.category-item');
 
         // Mapeamento de conteúdo dinâmico
         const postDetailsImage = document.getElementById('post-details-image');
@@ -1116,7 +1202,7 @@
             showPage(feedPage, postDetailsPage);
         });
 
-        // Novos Eventos de navegação
+        // Eventos de navegação da tela de publicação
         openCreatePostBtn.addEventListener('click', () => {
             showPage(createPostPage, feedPage);
         });
@@ -1130,6 +1216,19 @@
             showPage(feedPage, createPostPage);
         });
         
+        // Lógica do menu de categorias
+        categorySelector.addEventListener('click', () => {
+            categoryList.classList.toggle('show');
+            categorySelector.classList.toggle('active');
+        });
+
+        categoryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const switchElement = item.querySelector('.switch');
+                switchElement.classList.toggle('active');
+            });
+        });
+
     </script>
 </body>
 </html>
